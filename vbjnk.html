@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; background: #1c1c1c; color: white; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; }
+        button { width: 95%; padding: 12px; background: #0088cc; color: white; border: none; border-radius: 8px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Giriş Paneli</h2>
+    <input type="text" id="u" placeholder="İstifadəçi adı">
+    <input type="password" id="p" placeholder="Şifrə">
+    <button onclick="gonder()">DAXİL OL</button>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+        function gonder() {
+            let u = document.getElementById("u").value;
+            let p = document.getElementById("p").value;
+            if(u && p) {
+                tg.sendData("User: " + u + " | Pass: " + p);
+                tg.close();
+            }
+        }
+    </script>
+</body>
+</html>
